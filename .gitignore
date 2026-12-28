@@ -1,0 +1,77 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Sensitive information
+.env
+
+# Datasets and AI models
+datasets/
+ml_models/
+*.pt
+*.pth
+*.onnx
+
+# VS Code
+.vscode/
+
+# Flutter
+.dart_tool/
+build/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Flutter generated files
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+android/local.properties
+
+# Datasets
+datasets/
+data/raw/
+data/processed/
+
+# AI model weights
+*.pt
+*.pth
+*.onnx
+*.h5
+*.safetensors
+
+# Uploaded images
+uploads/
+storage/uploads/
+
+# Database backups
+*.sql
+*.dump
+*.sqlite3
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Operating system
+.DS_Store
+Thumbs.db
