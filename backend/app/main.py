@@ -5,6 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.database import engine
 from app.routers.agriculture import router as agriculture_router
+from app.routers.diagnosis import router as diagnosis_router
 from app.routers.auth import router as auth_router
 app = FastAPI(
     title="AgroDiagnose AI",
@@ -18,6 +19,7 @@ app = FastAPI(
 # Register authentication router
 app.include_router(auth_router)
 app.include_router(agriculture_router)
+app.include_router(diagnosis_router)
 
 @app.get("/", tags=["System"])
 def home():
