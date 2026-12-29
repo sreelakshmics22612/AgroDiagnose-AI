@@ -133,3 +133,114 @@ async def upload_diagnosis_image(
 
     finally:
         await file.close()
+from fastapi import Query
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models.diagnosis import Diagnosis
+
+from app.schemas.diagnosis import (
+    DiagnosisCreateRequest,
+    DiagnosisRecordResponse,
+    DiagnosisHistoryResponse
+)
+
+from app.services.diagnosis_service import (
+    create_diagnosis,
+    get_diagnosis_by_id,
+    get_user_diagnoses,
+    count_user_diagnoses
+)
+
+
+def build_diagnosis_response(
+    diagnosis: Diagnosis
+) -> DiagnosisRecordResponse:
+
+    return DiagnosisRecordResponse(
+        diagnosis_id=diagnosis.id,
+        crop_id=diagnosis.crop_id,
+        crop_name=diagnosis.crop.name_en,
+        image_id=diagnosis.image_path,
+        status=diagnosis.status,
+        disease_status=diagnosis.disease_status,
+        pest_status=diagnosis.pest_status,
+        quality_metrics=diagnosis.quality_metrics,
+        disease_model_version=diagnosis.disease_model_version,
+        pest_model_version=diagnosis.pest_model_version,
+        error_message=diagnosis.error_message,
+        created_at=diagnosis.created_at,
+        updated_at=diagnosis.updated_at,
+        completed_at=diagnosis.completed_at
+    )
+
+
+@router.post(
+    "/analyze",
+    response_model=DiagnosisRecordResponse,
+    status_code=201
+)
+def analyze_diagnosis(
+    request: DiagnosisCreateRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    diagnosis = create_diagnosis(
+        db=db,
+        user_id=current_user.id,
+        crop_id=request.crop_id,
+        image_id=request.image_id
+    )
+
+    return build_diagnosis_response(diagnosis)
+
+
+@router.get(
+    "/history",
+    response_model=DiagnosisHistoryResponse
+)
+def diagnosis_history(
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=1, le=100),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    diagnoses = get_user_diagnoses(
+        db=db,
+        user_id=current_user.id,
+        skip=skip,
+        limit=limit
+    )
+
+    total = count_user_diagnoses(
+        db=db,
+        user_id=current_user.id
+    )
+
+    return DiagnosisHistoryResponse(
+        total=total,
+        skip=skip,
+        limit=limit,
+        diagnoses=[
+            build_diagnosis_response(diagnosis)
+            for diagnosis in diagnoses
+        ]
+    )
+
+
+@router.get(
+    "/{diagnosis_id}",
+    response_model=DiagnosisRecordResponse
+)
+def diagnosis_details(
+    diagnosis_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    diagnosis = get_diagnosis_by_id(
+        db=db,
+        diagnosis_id=diagnosis_id,
+        user_id=current_user.id
+    )
+
+    return build_diagnosis_response(diagnosis)
+

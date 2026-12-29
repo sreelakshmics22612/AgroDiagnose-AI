@@ -145,3 +145,31 @@ class DiagnosisResponse(BaseModel):
     warnings: list[str] = Field(default_factory=list)
 
     created_at: datetime
+
+class DiagnosisCreateRequest(BaseModel):
+    crop_id: int = Field(gt=0)
+    image_id: str = Field(min_length=1, max_length=500)
+
+
+class DiagnosisRecordResponse(BaseModel):
+    diagnosis_id: int
+    crop_id: int
+    crop_name: str
+    image_id: str
+    status: str
+    disease_status: str
+    pest_status: str
+    quality_metrics: dict | None = None
+    disease_model_version: str | None = None
+    pest_model_version: str | None = None
+    error_message: str | None = None
+    created_at: datetime
+    updated_at: datetime
+    completed_at: datetime | None = None
+
+
+class DiagnosisHistoryResponse(BaseModel):
+    total: int
+    skip: int
+    limit: int
+    diagnoses: list[DiagnosisRecordResponse]
