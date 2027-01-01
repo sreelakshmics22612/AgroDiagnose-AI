@@ -76,3 +76,47 @@ storage/uploads/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# AI datasets
+ai/datasets/raw/
+ai/datasets/processed/
+
+# Trained AI model weights
+ai/models/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Training outputs
+ai/runs/
+ai/checkpoints/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# AI virtual environment
+ai/.venv/
+
+# AI datasets and archives
+ai/datasets/
+ai/*.zip
+
+# AI model weights and checkpoints
+*.pth
+*.pt
+*.ckpt
+
+# Virtual environments
+ai/.venv/
+backend/.venv/
+
+# Python and Jupyter cache
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Environment secrets
+.env
+.env.*
+!.env.example
